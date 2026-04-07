@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bar Restaurante Museo | Don Benito</title>
+    <meta name="description" content="Sabor de siempre en el corazón de Don Benito. Comida casera, tapas tradicionales y el mejor ambiente en Plaza Museo.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* ================= VARIABLES & RESET ================= */
+        :root {
+            --c-bg: #FDFBF7; 
+            --c-bg-alt: #F4EBE1; 
+            --c-prim: #C7903A; 
+            --c-prim-dark: #A5732A;
+            --c-acc: #556B2F; 
+            --c-dark: #3E2723; 
+            --c-light: #795C53; 
+            --c-white: #FFFFFF;
+            
+            --f-head: 'Playfair Display', serif;
+            --f-body: 'Montserrat', sans-serif;
+            
+            --shadow-sm: 0 4px 12px rgba(62, 39, 35, 0.05);
+            --shadow-md: 0 8px 24px rgba(62, 39, 35, 0.08);
+            --radius-md: 8px;
+            --radius-lg: 16px;
+            --trans: 0.3s ease;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: var(--f-body);
+            color: var(--c-dark);
+            background: var(--c-bg);
+            line-height: 1.6;
+            overflow-x: hidden;
+            padding-bottom: 70px; /* Space for mobile bar */
+        }
+        @media (min-width: 769px) { body { padding-bottom: 0; } }
+        
+        h1, h2, h3, h4, h5 { font-family: var(--f-head); color: var(--c-dark); }
+        a { text-decoration: none; color: inherit; transition: var(--trans); }
+        ul { list-style: none; }
+        img { max-width: 100%; display: block; }
+        
+        .container { width: 90%; max-width: 1200px; margin: 0 auto; }
+        .section { padding: 6rem 0; }
+        .bg-alt { background: var(--c-bg-alt); }
+        
+        .section-title { text-align: center; margin-bottom: 3rem; }
+        .section-title h2 { font-size: 2.5rem; margin-bottom: 0.5rem; }
+        .section-title p { color: var(--c-light); font-size: 1.1rem; }
+        .divider { height: 3px; width: 60px; background: var(--c-prim); margin: 1rem auto; border-radius: 2px; }
+
+        .btn {
+            display: inline-block; padding: 0.8rem 2rem; border-radius: var(--radius-md);
+            font-weight: 500; font-family: var(--f-body); cursor: pointer; text-align: center;
+            border: none; transition: var(--trans);
+        }
+        .btn-prim { background: var(--c-prim); color: var(--c-white); }
+        .btn-prim:hover { background: var(--c-prim-dark); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+        .btn-out { border: 2px solid var(--c-white); color: var(--c-white); background: transparent; }
+        .btn-out:hover { background: var(--c-white); color: var(--c-dark); }
+
+        /* ================= ANIMATIONS (Scroll Observer) ================= */
+        .fade-in-up { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
+        .fade-in-up.visible { opacity: 1; transform: translateY(0); }
+
+        /* ================= HEADER ================= */
+        header {
+            position: fixed; top: 0; width: 100%; z-index: 1000; padding: 1.5rem 0;
+            transition: var(--trans);
+        }
+        header.scrolled { background: rgba(253, 251, 247, 0.98); padding: 1rem 0; box-shadow: var(--shadow-sm); }
+        header.scrolled .logo, header.scrolled .nav-links a { color: var(--c-dark); }
+        header.scrolled .btn-prim { padding: 0.6rem 1.5rem; }
+
+        .header-c { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-family: var(--f-head); font-size: 1.8rem; font-weight: 700; color: var(--c-white); }
+        .logo span { color: var(--c-prim); font-style: italic; font-weight: 400; }
+        
+        .nav-links { display: flex; gap: 2rem; align-items: center; }
+        .nav-links a { color: var(--c-white); font-weight: 500; font-size: 0.95rem; text-transform: uppercase; }
+        .nav-links a:hover { color: var(--c-prim); }
+        .mobile-btn { display: none; font-size: 1.5rem; color: var(--c-white); cursor: pointer; }
+        header.scrolled .mobile-btn { color: var(--c-dark); }
+
+        /* ================= HERO ================= */
+        #hero {
+            height: 100vh; position: relative; display: flex; align-items: center; justify-content: center;
+            text-align: center; background: url('assets/hero_bg.png') center/cover no-repeat;
+        }
+        .hero-overlay { position: absolute; inset: 0; background: rgba(30, 20, 15, 0.7); z-index: 1; }
+        .hero-cont { position: relative; z-index: 2; max-width: 800px; padding: 0 20px; }
+        .hero-cont h1 { color: var(--c-white); font-size: 4rem; margin-bottom: 1rem; opacity: 0; animation: slideDown 1s ease 0.5s forwards; }
+        .hero-cont p { color: var(--c-bg-alt); font-size: 1.4rem; margin-bottom: 2.5rem; font-weight: 300; opacity: 0; animation: slideUp 1s ease 0.8s forwards; }
+        .hero-btns { display: flex; gap: 1rem; justify-content: center; opacity: 0; animation: fadeIn 1s ease 1.1s forwards; }
+        .scroll-arrow {
+            position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%);
+            color: var(--c-white); font-size: 2rem; z-index: 2;
+            animation: bounce 2s infinite; opacity: 0.8;
+        }
+
+        @keyframes slideDown { from { opacity: 0; transform: translateY(-30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes bounce { 0%, 20%, 50%, 80%, 100% { transform: translateY(0) translateX(-50%); } 40% { transform: translateY(-20px) translateX(-50%); } 60% { transform: translateY(-10px) translateX(-50%); } }
+
+        /* ================= CREDIBILITY ================= */
+        .cred-strip { background: var(--c-dark); color: var(--c-white); padding: 3rem 0; }
+        .cred-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; text-align: center; }
+        .cred-item i { font-size: 2rem; color: var(--c-prim); margin-bottom: 1rem; }
+        .cred-item .counter { font-size: 2.5rem; font-family: var(--f-head); font-weight: 700; display: block; margin-bottom: 0.3rem; }
+        .cred-item span { font-size: 0.9rem; color: var(--c-bg-alt); text-transform: uppercase; letter-spacing: 1px; }
+
+        /* ================= HISTORIA ================= */
+        .hist-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+        .hist-text h3 { font-size: 2rem; margin-bottom: 1.5rem; }
+        .hist-text p { margin-bottom: 1rem; color: var(--c-light); font-size: 1.1rem; }
+        .firma { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.8rem; color: var(--c-prim); margin-top: 2rem; display: block; }
+        .hist-img { border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-md); position: relative; }
+        .hist-img::before { content: ''; position: absolute; inset: 0; border: 2px solid var(--c-prim); border-radius: var(--radius-lg); transform: translate(15px, 15px); z-index: -1; }
+
+        /* ================= PLATOS ESTRELLA ================= */
+        .estrella-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+        .estrella-card { border-radius: var(--radius-md); overflow: hidden; background: var(--c-white); box-shadow: var(--shadow-sm); }
+        .estrella-img { height: 250px; overflow: hidden; }
+        .estrella-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+        .estrella-card:hover .estrella-img img { transform: scale(1.1); }
+        .estrella-info { padding: 1.5rem; text-align: center; }
+        .estrella-info h3 { font-size: 1.4rem; margin-bottom: 0.5rem; }
+        .estrella-info p { color: var(--c-light); font-size: 0.95rem; }
+
+        /* ================= MENU DEL DIA ================= */
+        .menu-dia-board {
+            background: #2a2a2a url('https://www.transparenttextures.com/patterns/black-paper.png');
+            color: #fcebbb; padding: 3rem; border-radius: var(--radius-lg); max-width: 600px; margin: 0 auto;
+            text-align: center; box-shadow: var(--shadow-md); border: 8px solid #5d4037; font-family: 'Playfair Display', serif;
+        }
+        .menu-dia-board h3 { color: #fff; font-size: 2.2rem; margin-bottom: 1rem; font-style: italic; }
+        .menu-dia-board .badge { display: inline-block; background: var(--c-prim); color: #fff; padding: 0.3rem 1rem; border-radius: 20px; font-size: 0.85rem; font-family: var(--f-body); margin-bottom: 2rem; }
+        .md-item { margin-bottom: 1.5rem; border-bottom: 1px dashed rgba(255,255,255,0.2); padding-bottom: 1.5rem; }
+        .md-item h4 { color: #fff; font-size: 1.2rem; margin-bottom: 0.5rem; }
+        .md-item p { font-style: italic; opacity: 0.9; }
+        .md-price { font-size: 3rem; font-weight: 700; color: #fff; margin-top: 1.5rem; }
+
+        /* ================= CARTA CON FILTROS ================= */
+        .filters { display: flex; justify-content: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 3rem; }
+        .filter-btn {
+            background: transparent; border: 2px solid var(--c-prim); padding: 0.6rem 1.5rem;
+            border-radius: 30px; font-family: var(--f-body); font-weight: 600; color: var(--c-prim); cursor: pointer; transition: var(--trans);
+        }
+        .filter-btn.active, .filter-btn:hover { background: var(--c-prim); color: var(--c-white); }
+        
+        .carta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; }
+        .carta-item { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 1px dotted var(--c-light); padding-bottom: 1rem; margin-bottom: 1.5rem; }
+        .carta-item.hide { display: none; }
+        .carta-info { max-width: 75%; }
+        .carta-info h4 { font-size: 1.2rem; margin-bottom: 0.3rem; }
+        .carta-info p { font-size: 0.9rem; color: var(--c-light); }
+        .carta-price { font-family: var(--f-head); font-size: 1.3rem; font-weight: 700; color: var(--c-prim); }
+
+        /* ================= TESTIMONIOS ================= */
+        .testimonios-wrap { max-width: 800px; margin: 0 auto; position: relative; overflow: hidden; }
+        .testi-track { display: flex; transition: transform 0.5s ease; }
+        .testi-slide { min-width: 100%; padding: 2rem; text-align: center; }
+        .stars { color: #FFCC00; margin-bottom: 1rem; font-size: 1.2rem; }
+        .testi-text { font-size: 1.3rem; font-style: italic; color: var(--c-dark); margin-bottom: 2rem; line-height: 1.8; }
+        .testi-author { display: flex; align-items: center; justify-content: center; gap: 1rem; }
+        .testi-author img { width: 50px; height: 50px; border-radius: 50%; object-fit: cover; }
+        .testi-author h5 { font-family: var(--f-body); font-size: 1rem; font-weight: 600; }
+        
+        .testi-dots { display: flex; justify-content: center; gap: 0.5rem; margin-top: 2rem; }
+        .dot { width: 12px; height: 12px; border-radius: 50%; background: #ccc; cursor: pointer; transition: 0.3s; }
+        .dot.active { background: var(--c-prim); }
+
+        /* ================= GALERIA LIGHTBOX ================= */
+        .gal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+        .gal-item { height: 250px; overflow: hidden; border-radius: var(--radius-md); cursor: pointer; position: relative; }
+        .gal-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+        .gal-item:hover img { transform: scale(1.1); }
+        .gal-item::after {
+            content: '\f00e'; font-family: 'Font Awesome 6 Free'; font-weight: 900;
+            position: absolute; inset: 0; background: rgba(199, 144, 58, 0.6); color: white;
+            display: flex; align-items: center; justify-content: center; font-size: 2rem;
+            opacity: 0; transition: opacity 0.3s;
+        }
+        .gal-item:hover::after { opacity: 1; }
+
+        /* Lightbox */
+        #lightbox {
+            position: fixed; inset: 0; background: rgba(0,0,0,0.9); z-index: 9999;
+            display: none; align-items: center; justify-content: center;
+        }
+        #lightbox.active { display: flex; }
+        #lb-img { max-width: 90%; max-height: 90vh; border-radius: 8px; box-shadow: 0 0 30px rgba(0,0,0,0.5); }
+        .lb-close { position: absolute; top: 20px; right: 30px; font-size: 3rem; color: white; cursor: pointer; }
+        .lb-nav { position: absolute; top: 50%; transform: translateY(-50%); font-size: 3rem; color: white; cursor: pointer; padding: 20px; }
+        .lb-prev { left: 20px; } .lb-next { right: 20px; }
+
+        /* ================= RESERVAS ================= */
+        .reserva-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 4rem; align-items: center; }
+        .reserva-form-ctn { background: var(--c-white); padding: 3rem; border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem; }
+        .form-grp { display: flex; flex-direction: column; position: relative; }
+        .form-grp label { font-size: 0.9rem; font-weight: 600; margin-bottom: 0.5rem; }
+        .form-grp input, .form-grp select, .form-grp textarea {
+            padding: 0.8rem; border: 1px solid #ddd; border-radius: var(--radius-md);
+            font-family: var(--f-body); font-size: 1rem; transition: var(--trans);
+        }
+        .form-grp input:focus, .form-grp select:focus { outline: none; border-color: var(--c-prim); }
+        
+        /* Validation Classes */
+        .valid { border-color: var(--c-acc) !important; background: #f4fff4; }
+        .invalid { border-color: #d9534f !important; background: #fff4f4; }
+        
+        #res-msg { margin-top: 1rem; padding: 1rem; border-radius: var(--radius-md); text-align: center; display: none; font-weight: 600; }
+        #res-msg.success { display: block; background: #d4edda; color: #155724; border: 1px solid #c3e6cb; animation: fadeIn 0.5s; }
+
+        /* ================= CONTACTO Y MAPA ================= */
+        .contact-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 3rem; }
+        .horario-table { width: 100%; border-collapse: collapse; margin-top: 1rem; background: var(--c-white); border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-sm); }
+        .horario-table th { background: var(--c-prim); color: var(--c-white); padding: 1rem; text-align: left; }
+        .horario-table td { padding: 1rem; border-bottom: 1px solid #eee; }
+        .horario-table tr:last-child td { border-bottom: none; }
+        .contact-info { margin-top: 2rem; }
+        .ci-item { display: flex; gap: 1rem; align-items: center; margin-bottom: 1rem; }
+        .ci-item i { color: var(--c-prim); font-size: 1.2rem; width: 25px; }
+
+        .map-ctn { height: 100%; min-height: 400px; border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-sm); }
+
+        /* ================= FOOTER ================= */
+        footer { background: var(--c-dark); color: var(--c-white); padding: 4rem 0 2rem; }
+        .foot-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 3rem; margin-bottom: 3rem; }
+        .foot-logo { margin-bottom: 1rem; }
+        .foot-links li { margin-bottom: 0.8rem; }
+        .foot-links a:hover { color: var(--c-prim); }
+        .foot-social { display: flex; gap: 1rem; margin-top: 1rem; }
+        .foot-social a { width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; transition: var(--trans); }
+        .foot-social a:hover { background: var(--c-prim); }
+        .foot-bot { text-align: center; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.1); font-size: 0.9rem; color: #bcaaa4; }
+
+        /* ================= FLOTANTES ================= */
+        .float-ws {
+            position: fixed; bottom: 30px; right: 30px; background: #25D366; color: white;
+            width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-size: 2rem; box-shadow: var(--shadow-md); z-index: 999;
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .float-ws:hover { transform: scale(1.1); color: white; }
+
+        .mobile-bar {
+            position: fixed; bottom: 0; left: 0; width: 100%; background: var(--c-white);
+            display: none; box-shadow: 0 -2px 10px rgba(0,0,0,0.1); z-index: 1000;
+        }
+        .mobile-bar a {
+            flex: 1; text-align: center; padding: 15px; font-weight: 600; font-size: 1rem;
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+        }
+        .mb-call { color: var(--c-dark); border-right: 1px solid #eee; }
+        .mb-res { background: var(--c-prim); color: var(--c-white); }
+
+        /* ================= RESPONSIVE ================= */
+        @media (max-width: 992px) {
+            .hist-grid, .reserva-grid, .contact-grid { grid-template-columns: 1fr; }
+            .hero-cont h1 { font-size: 3rem; }
+        }
+        @media (max-width: 768px) {
+            .nav-links {
+                position: absolute; top: 100%; left: 0; width: 100%; background: rgba(253, 251, 247, 0.98);
+                flex-direction: column; padding: 2rem 0; box-shadow: var(--shadow-md);
+                transform: translateY(-150%); opacity: 0; transition: var(--trans); pointer-events: none;
+            }
+            .nav-links.active { transform: translateY(0); opacity: 1; pointer-events: all; }
+            .nav-links a { color: var(--c-dark); font-size: 1.1rem; }
+            .mobile-btn { display: block; }
+            
+            .form-row { grid-template-columns: 1fr; }
+            .mobile-bar { display: flex; }
+            .float-ws { bottom: 90px; right: 20px; width: 50px; height: 50px; font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- STICKY HEADER -->
+    <header id="header">
+        <div class="container header-c">
+            <a href="#" class="logo fade-in-up">Restaurante<span>Museo</span></a>
+            <nav>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#historia">Historia</a></li>
+                    <li><a href="#carta">La Carta</a></li>
+                    <li><a href="#galeria">Galería</a></li>
+                    <li><a href="#reservas" class="btn btn-prim" style="color:white">Reservas</a></li>
+                </ul>
+                <div class="mobile-btn" id="mobileBtn"><i class="fas fa-bars"></i></div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO MEJORADO -->
+    <section id="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-cont">
+            <h1>Bar Restaurante Museo</h1>
+            <p>Sabor de siempre, en el corazón de Don Benito.</p>
+            <div class="hero-btns">
+                <a href="#reservas" class="btn btn-prim">Reserva tu mesa</a>
+                <a href="#carta" class="btn btn-out">Ver la carta</a>
+            </div>
+        </div>
+        <div class="scroll-arrow"><i class="fas fa-chevron-down"></i></div>
+    </section>
+
+    <!-- FRANJA DE CREDIBILIDAD -->
+    <section class="cred-strip" id="credibilidad">
+        <div class="container cred-grid">
+            <div class="cred-item fade-in-up"><i class="fas fa-calendar-alt"></i><span class="counter" data-target="15">0</span><span>Años de Tradición</span></div>
+            <div class="cred-item fade-in-up"><i class="fas fa-users"></i><span class="counter" data-target="200">0</span><span>Clientes / Semana</span></div>
+            <div class="cred-item fade-in-up"><i class="fas fa-clock"></i><span class="counter" data-target="7">0</span><span>Días Abiertos</span></div>
+            <div class="cred-item fade-in-up"><i class="fas fa-leaf"></i><span class="counter" data-target="100">0</span><span>% Producto Local</span></div>
+        </div>
+    </section>
+
+    <!-- NUESTRA HISTORIA -->
+    <section id="historia" class="section">
+        <div class="container hist-grid">
+            <div class="hist-text fade-in-up">
+                <div class="section-title" style="text-align: left; margin-bottom: 1rem;">
+                    <h2>Nuestra Historia</h2>
+                    <div class="divider" style="margin: 1rem 0;"></div>
+                </div>
+                <p>Ubicados en la emblemática Plaza Museo, somos mucho más que un bar-restaurante. Somos el lugar de encuentro donde la tradición extremeña cobra vida en cada plato.</p>
+                <p>Nuestra cocina respeta las recetas de la abuela, esas que requieren tiempo, chup-chup y el mejor producto de nuestra tierra. Un ambiente cálido diseñado para que te sientas como en casa, rodeado de amigos y buena mesa.</p>
+                <span class="firma">Familia Museo</span>
+            </div>
+            <div class="hist-img fade-in-up">
+                <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Interior acogedor Restaurante Museo">
+            </div>
+        </div>
+    </section>
+
+    <!-- PLATOS ESTRELLA -->
+    <section class="section bg-alt" id="estrellas">
+        <div class="container">
+            <div class="section-title fade-in-up">
+                <h2>Nuestros Platos Estrella</h2>
+                <p>Los imprescindibles que no puedes dejar de probar</p>
+                <div class="divider"></div>
+            </div>
+            <div class="estrella-grid">
+                <div class="estrella-card fade-in-up">
+                    <div class="estrella-img"><img src="https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Croquetas Caseras"></div>
+                    <div class="estrella-info">
+                        <h3>Croquetas Caseras</h3>
+                        <p>De compango y rabo de toro, cremosas por dentro y crujientes por fuera.</p>
+                    </div>
+                </div>
+                <div class="estrella-card fade-in-up" style="transition-delay: 0.2s;">
+                    <div class="estrella-img"><img src="https://images.unsplash.com/photo-1544025162-d76694265947?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Pluma Ibérica"></div>
+                    <div class="estrella-info">
+                        <h3>Pluma Ibérica a la Brasa</h3>
+                        <p>Corte premium de bellota, acompañado de patatas panaderas y pimientos.</p>
+                    </div>
+                </div>
+                <div class="estrella-card fade-in-up" style="transition-delay: 0.4s;">
+                    <div class="estrella-img"><img src="https://images.unsplash.com/photo-1533134242443-d4fd215305ad?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Tarta de Queso"></div>
+                    <div class="estrella-info">
+                        <h3>Tarta de Queso Cremosilla</h3>
+                        <p>Horneada al estilo tradicional. El toque dulce perfecto para terminar.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MENU DEL DIA -->
+    <section class="section">
+        <div class="container fade-in-up">
+            <div class="menu-dia-board">
+                <h3>Menú del Día</h3>
+                <span class="badge">Disponible L-V de 13:30 a 16:00</span>
+                
+                <div class="md-item">
+                    <h4>Primeros (A elegir)</h4>
+                    <p>Gazpacho Andaluz tradicional / Ensalada Mixta con Ventresca / Revuelto de Morcilla</p>
+                </div>
+                <div class="md-item">
+                    <h4>Segundos (A elegir)</h4>
+                    <p>Entrecot de Ternera / Lomo de Bacalao confitado / Secreto Ibérico con Alioli</p>
+                </div>
+                <div class="md-item" style="border:none;">
+                    <h4>Postre o Café y Bebida</h4>
+                    <p>Postres caseros, vino de la casa, refresco o cerveza.</p>
+                </div>
+                <div class="md-price">14,90 €</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CARTA COMPLETA (FILTRABLE) -->
+    <section id="carta" class="section bg-alt">
+        <div class="container">
+            <div class="section-title fade-in-up">
+                <h2>La Carta Completa</h2>
+                <p>Sabores de nuestra tierra a un precio irresistible</p>
+                <div class="divider"></div>
+            </div>
+            
+            <div class="filters fade-in-up">
+                <button class="filter-btn active" data-filter="all">Todos</button>
+                <button class="filter-btn" data-filter="tapas">Tapas</button>
+                <button class="filter-btn" data-filter="platos">Principales</button>
+                <button class="filter-btn" data-filter="postres">Postres</button>
+            </div>
+            
+            <div class="carta-grid">
+                <!-- Carta Items -->
+                <div class="carta-item fade-in-up" data-cat="tapas">
+                    <div class="carta-info"><h4>Patatas Bravas "Museo"</h4><p>Nuestra salsa brava especial y alioli casero.</p></div>
+                    <div class="carta-price">6,50 €</div>
+                </div>
+                <div class="carta-item fade-in-up" data-cat="tapas">
+                    <div class="carta-info"><h4>Tabla de Quesos Extremeños</h4><p>Selección curada acompañada de nueces.</p></div>
+                    <div class="carta-price">14,00 €</div>
+                </div>
+                <div class="carta-item fade-in-up" data-cat="platos">
+                    <div class="carta-info"><h4>Bacalao Dorado</h4><p>Receta tradicional portuguesa al estilo de la casa.</p></div>
+                    <div class="carta-price">16,50 €</div>
+                </div>
+                <div class="carta-item fade-in-up" data-cat="platos">
+                    <div class="carta-info"><h4>Solomillo Ibérico</h4><p>Al Pedro Ximénez con pasas y piñones.</p></div>
+                    <div class="carta-price">18,00 €</div>
+                </div>
+                <div class="carta-item fade-in-up" data-cat="postres">
+                    <div class="carta-info"><h4>Torrija Caramelizada</h4><p>Con pan brioche y helado de vainilla.</p></div>
+                    <div class="carta-price">5,50 €</div>
+                </div>
+                <div class="carta-item fade-in-up" data-cat="postres">
+                    <div class="carta-info"><h4>Flan de Huevo Casero</h4><p>Con nata montada y caramelo.</p></div>
+                    <div class="carta-price">4,50 €</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIOS -->
+    <section class="section">
+        <div class="container fade-in-up">
+            <div class="section-title">
+                <h2>Lo que dicen nuestros clientes</h2>
+                <div class="divider"></div>
+            </div>
+            <div class="testimonios-wrap">
+                <div class="testi-track" id="testiTrack">
+                    <div class="testi-slide">
+                        <div class="stars">★★★★★</div>
+                        <p class="testi-text">"Un lugar espectacular en pleno Don Benito. Las croquetas son de otro mundo y la atención es de 10. ¡Volveremos seguro!"</p>
+                        <div class="testi-author">
+                            <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?ixlib=rb-4.0.3&w=150&q=80" alt="Avatar">
+                            <h5>Carlos Sánchez</h5>
+                        </div>
+                    </div>
+                    <div class="testi-slide">
+                        <div class="stars">★★★★★</div>
+                        <p class="testi-text">"Cena fantástica en la terraza. El ambiente es súper acogedor y la presa ibérica estaba en su punto exacto. Recomendable al 100%."</p>
+                        <div class="testi-author">
+                            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-4.0.3&w=150&q=80" alt="Avatar">
+                            <h5>María López</h5>
+                        </div>
+                    </div>
+                    <div class="testi-slide">
+                        <div class="stars">★★★★★</div>
+                        <p class="testi-text">"Sitio de confianza. Siempre que venimos nos tratan como en casa. El menú del día tiene una relación calidad-precio inmejorable."</p>
+                        <div class="testi-author">
+                            <img src="https://images.unsplash.com/photo-1599566150163-29194dcaad36?ixlib=rb-4.0.3&w=150&q=80" alt="Avatar">
+                            <h5>Javier Martín</h5>
+                        </div>
+                    </div>
+                </div>
+                <div class="testi-dots" id="testiDots">
+                    <div class="dot active" data-idx="0"></div>
+                    <div class="dot" data-idx="1"></div>
+                    <div class="dot" data-idx="2"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALERIA -->
+    <section id="galeria" class="section bg-alt">
+        <div class="container">
+            <div class="section-title fade-in-up">
+                <h2>El Ambiente</h2>
+                <div class="divider"></div>
+            </div>
+            <div class="gal-grid">
+                <div class="gal-item fade-in-up"><img src="assets/hero_bg.png" alt="Interior"></div>
+                <div class="gal-item fade-in-up"><img src="assets/tapas.png" alt="Tapas"></div>
+                <div class="gal-item fade-in-up"><img src="https://images.unsplash.com/photo-1544148103-0773bf10d330?ixlib=rb-4.0.3&w=600&q=80" alt="Vinos"></div>
+                <div class="gal-item fade-in-up"><img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?ixlib=rb-4.0.3&w=600&q=80" alt="Mesas"></div>
+                <div class="gal-item fade-in-up"><img src="https://images.unsplash.com/photo-1627918341604-d02bc346511a?ixlib=rb-4.0.3&w=600&q=80" alt="Pinchos"></div>
+                <div class="gal-item fade-in-up"><img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?ixlib=rb-4.0.3&w=600&q=80" alt="Terraza"></div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- LIGHTBOX -->
+    <div id="lightbox">
+        <span class="lb-close">&times;</span>
+        <i class="fas fa-chevron-left lb-nav lb-prev"></i>
+        <img id="lb-img" src="" alt="Galeria">
+        <i class="fas fa-chevron-right lb-nav lb-next"></i>
+    </div>
+
+    <!-- RESERVAS Y CONTACTO -->
+    <section id="reservas" class="section">
+        <div class="container">
+            <div class="section-title fade-in-up">
+                <h2>Reserva tu mesa & Encuéntranos</h2>
+                <div class="divider"></div>
+            </div>
+            
+            <div class="reserva-grid">
+                <!-- FORMULARIO -->
+                <div class="reserva-form-ctn fade-in-up">
+                    <h3 style="font-size: 1.8rem; margin-bottom:1.5rem">Haz tu reserva</h3>
+                    <form id="resForm">
+                        <div class="form-row">
+                            <div class="form-grp">
+                                <label>Nombre Completo</label>
+                                <input type="text" id="rName" required placeholder="Ej. Ana García">
+                            </div>
+                            <div class="form-grp">
+                                <label>Teléfono</label>
+                                <input type="tel" id="rPhone" required placeholder="+34 600 000 000">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-grp">
+                                <label>Fecha</label>
+                                <input type="date" id="rDate" required>
+                            </div>
+                            <div class="form-grp">
+                                <label>Personas</label>
+                                <input type="number" id="rPax" min="1" max="20" required placeholder="Nº">
+                            </div>
+                        </div>
+                        <div class="form-row" style="grid-template-columns: 1fr 1fr;">
+                            <div class="form-grp">
+                                <label>Turno</label>
+                                <select id="rTurno" required>
+                                    <option value="" disabled selected>Elegir</option>
+                                    <option value="comida">Comidas (13:30 - 16:00)</option>
+                                    <option value="cena">Cenas (20:30 - 23:00)</option>
+                                </select>
+                            </div>
+                            <div class="form-grp">
+                                <label>Hora</label>
+                                <select id="rTime" required disabled>
+                                    <option value="" disabled selected>Elija turno</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-prim" style="width:100%; margin-top:1rem">Confirmar Reserva</button>
+                        <div id="res-msg"></div>
+                    </form>
+                </div>
+
+                <!-- INFO & MAPA -->
+                <div class="contact-info-col fade-in-up">
+                    <div class="map-ctn">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3106.969188402422!2d-5.8643806!3d38.9547072!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd14389fbff28b81%3A0xeabeae0df3bb8ca9!2sPl.%20Museo%2C%202A%2C%2006400%20Don%20Benito%2C%20Badajoz!5e0!3m2!1ses!2ses!4v1700000000000!5m2!1ses!2ses" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                    <div class="contact-info">
+                        <div class="ci-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <p>Plaza Museo, 2A, 06400 Don Benito</p>
+                        </div>
+                        <div class="ci-item">
+                            <i class="fas fa-phone-alt"></i>
+                            <p><a href="tel:+34924013704" style="font-weight:600; color:var(--c-prim)">+34 924 01 37 04</a></p>
+                        </div>
+                        
+                        <table class="horario-table">
+                            <tr><th>Día</th><th>Horario</th></tr>
+                            <tr><td>Lunes a Jueves</td><td>08:00 - 16:00 | 19:00 - 00:00</td></tr>
+                            <tr><td>Viernes y Sábados</td><td>08:00 - 16:00 | 19:00 - 01:30</td></tr>
+                            <tr><td>Domingos</td><td>08:00 - 17:00</td></tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container foot-grid">
+            <div>
+                <a href="#" class="logo foot-logo">Restaurante<span>Museo</span></a>
+                <p style="color:#bcaaa4; font-size:0.95rem">Sabor de siempre, en un ambiente inmejorable. Te esperamos en el corazón de Don Benito.</p>
+                <div class="foot-social">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                </div>
+            </div>
+            <div>
+                <h4 style="color:white; margin-bottom:1rem">Links Rápidos</h4>
+                <ul class="foot-links" style="color:#bcaaa4">
+                    <li><a href="#historia">Nuestra Historia</a></li>
+                    <li><a href="#carta">La Carta</a></li>
+                    <li><a href="#galeria">Galería Fotográfica</a></li>
+                    <li><a href="#reservas">Reservas</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 style="color:white; margin-bottom:1rem">Contacto</h4>
+                <ul class="foot-links" style="color:#bcaaa4">
+                    <li>Plaza Museo, 2A</li>
+                    <li>06400 Don Benito, Badajoz</li>
+                    <li>Tel: +34 924 01 37 04</li>
+                </ul>
+            </div>
+        </div>
+        <div class="foot-bot">
+            &copy; 2026 Bar Restaurante Museo. Todos los derechos reservados. | <a href="#">Aviso Legal</a>
+        </div>
+    </footer>
+
+    <!-- FLOTANTES -->
+    <a href="https://wa.me/34924013704?text=Hola,%20me%20gustar%C3%ADa%20hacer%20una%20reserva" target="_blank" class="float-ws" title="Reserva por WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <div class="mobile-bar">
+        <a href="tel:+34924013704" class="mb-call"><i class="fas fa-phone-alt"></i> Llamar</a>
+        <a href="#reservas" class="mb-res"><i class="far fa-calendar-alt"></i> Reservar</a>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // 1. Sticky Nav / Mobile Menu
+            const head = document.getElementById('header');
+            const nav = document.getElementById('navLinks');
+            const btn = document.getElementById('mobileBtn');
+            const icon = btn.querySelector('i');
+
+            window.addEventListener('scroll', () => {
+                if(window.scrollY > 50) head.classList.add('scrolled');
+                else head.classList.remove('scrolled');
+            });
+
+            btn.addEventListener('click', () => {
+                nav.classList.toggle('active');
+                if(nav.classList.contains('active')){
+                    icon.className = 'fas fa-times';
+                    head.classList.add('scrolled');
+                } else {
+                    icon.className = 'fas fa-bars';
+                    if(window.scrollY <= 50) head.classList.remove('scrolled');
+                }
+            });
+            document.querySelectorAll('.nav-links a').forEach(l => {
+                l.addEventListener('click', () => {
+                    nav.classList.remove('active');
+                    icon.className = 'fas fa-bars';
+                });
+            });
+
+            // 2. Intersection Observer Animations & Counters
+            const obs = new IntersectionObserver((entries) => {
+                entries.forEach(e => {
+                    if(e.isIntersecting){
+                        e.target.classList.add('visible');
+                        
+                        // Si es un contador
+                        if(e.target.classList.contains('cred-item') && !e.target.dataset.counted){
+                            e.target.dataset.counted = true;
+                            const countEl = e.target.querySelector('.counter');
+                            const target = +countEl.getAttribute('data-target');
+                            const inc = target / 50; 
+                            let c = 0;
+                            const upd = () => {
+                                c += inc;
+                                if(c < target){
+                                    countEl.innerText = Math.ceil(c);
+                                    setTimeout(upd, 30);
+                                } else {
+                                    countEl.innerText = target + (target>50?'+':'');
+                                }
+                            };
+                            upd();
+                        }
+                    }
+                });
+            }, { threshold: 0.1 });
+            document.querySelectorAll('.fade-in-up').forEach(el => obs.observe(el));
+
+            // 3. Filtros Carta
+            const fBtns = document.querySelectorAll('.filter-btn');
+            const cItems = document.querySelectorAll('.carta-item');
+            fBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    fBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    const cat = btn.dataset.filter;
+                    cItems.forEach(i => {
+                        if(cat === 'all' || i.dataset.cat === cat) i.classList.remove('hide');
+                        else i.classList.add('hide');
+                    });
+                    // Refresh observer
+                    setTimeout(() => window.dispatchEvent(new Event('resize')), 300);
+                });
+            });
+
+            // 4. Testimonios Carousel
+            const track = document.getElementById('testiTrack');
+            const dots = document.querySelectorAll('#testiDots .dot');
+            let tIdx = 0;
+            const updateC = () => {
+                track.style.transform = `translateX(-${tIdx * 100}%)`;
+                dots.forEach(d => d.classList.remove('active'));
+                dots[tIdx].classList.add('active');
+            };
+            dots.forEach((d, i) => {
+                d.addEventListener('click', () => { tIdx = i; updateC(); });
+            });
+            setInterval(()=>{ tIdx = (tIdx+1)%3; updateC(); }, 5000);
+
+            // 5. Galeria Lightbox
+            const gals = document.querySelectorAll('.gal-item img');
+            const lb = document.getElementById('lightbox');
+            const lbImg = document.getElementById('lb-img');
+            const lbClose = document.querySelector('.lb-close');
+            let lbIdx = 0;
+            const imgSrcs = Array.from(gals).map(ig => ig.src);
+
+            gals.forEach((img, i) => {
+                img.parentElement.addEventListener('click', () => {
+                    lbIdx = i;
+                    lbImg.src = imgSrcs[lbIdx];
+                    lb.classList.add('active');
+                });
+            });
+            lbClose.addEventListener('click', () => lb.classList.remove('active'));
+            document.querySelector('.lb-next').addEventListener('click', () => {
+                lbIdx = (lbIdx+1) % imgSrcs.length; lbImg.src = imgSrcs[lbIdx];
+            });
+            document.querySelector('.lb-prev').addEventListener('click', () => {
+                lbIdx = (lbIdx-1 + imgSrcs.length) % imgSrcs.length; lbImg.src = imgSrcs[lbIdx];
+            });
+
+            // 6. Formulario Reservas Validaciones y Selectores
+            const turno = document.getElementById('rTurno');
+            const time = document.getElementById('rTime');
+            const times = {
+                comida: ['13:30','14:00','14:30','15:00','15:30'],
+                cena: ['20:30','21:00','21:30','22:00','22:30']
+            };
+            turno.addEventListener('change', () => {
+                time.disabled = false;
+                time.innerHTML = '<option value="" disabled selected>Elija hora</option>';
+                times[turno.value].forEach(t => {
+                    time.innerHTML += `<option value="${t}">${t}</option>`;
+                });
+            });
+
+            // UI Real-time validation
+            const ip = document.querySelectorAll('#resForm input, #resForm select');
+            ip.forEach(i => {
+                i.addEventListener('input', () => {
+                    if(i.checkValidity()) { i.classList.remove('invalid'); i.classList.add('valid'); }
+                    else { i.classList.remove('valid'); i.classList.add('invalid'); }
+                });
+            });
+
+            // Submission
+            const form = document.getElementById('resForm');
+            const msg = document.getElementById('res-msg');
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const btn = form.querySelector('button');
+                btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Confirmando...';
+                btn.disabled = true;
+                
+                setTimeout(() => {
+                    msg.innerHTML = '<i class="fas fa-check-circle"></i> ¡Reserva confirmada! Te esperamos.';
+                    msg.className = 'success';
+                    form.reset();
+                    ip.forEach(i => { i.classList.remove('valid'); i.classList.remove('invalid'); });
+                    time.disabled = true; time.innerHTML = '<option value="" disabled selected>Elija turno</option>';
+                    btn.innerHTML = 'Confirmar Reserva';
+                    btn.disabled = false;
+                    setTimeout(()=> msg.className='', 4000);
+                }, 1500);
+            });
+
+            // 7. Date Min
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('rDate').setAttribute('min', today);
+        });
+    </script>
+</body>
+</html>

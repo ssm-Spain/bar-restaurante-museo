@@ -1,0 +1,651 @@
+/* =========================================
+   VARIABLES & DESIGN TOKENS
+   ========================================= */
+:root {
+    /* Colors */
+    --clr-bg: #FDFBF7; /* Crema */
+    --clr-bg-light: #F4EBE1; /* Crema más pálido */
+    --clr-primary: #C7903A; /* Ocre cálido principal */
+    --clr-primary-dark: #A5732A;
+    --clr-accent: #556B2F; /* Verde oliva */
+    --clr-accent-hover: #435424;
+    --clr-text-dark: #3E2723; /* Marrón oscuro casi negro */
+    --clr-text-light: #795C53; /* Marrón claro */
+    --clr-white: #FFFFFF;
+    
+    /* Typography */
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Montserrat', sans-serif;
+    
+    /* Box shadows & Borders */
+    --shadow-sm: 0 2px 8px rgba(62, 39, 35, 0.05);
+    --shadow-md: 0 8px 24px rgba(62, 39, 35, 0.08);
+    --shadow-lg: 0 16px 32px rgba(62, 39, 35, 0.12);
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    
+    /* Transitions */
+    --trans-fast: 0.2s ease;
+    --trans-normal: 0.3s ease;
+}
+
+/* =========================================
+   RESET & BASICS
+   ========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--clr-text-dark);
+    background-color: var(--clr-bg);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--clr-text-dark);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: var(--trans-fast);
+}
+
+ul {
+    list-style: none;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.section {
+    padding: 5rem 0;
+}
+
+.bg-light {
+    background-color: var(--clr-bg-light);
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.section-title h2 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+    color: var(--clr-text-dark);
+}
+
+.section-title p {
+    color: var(--clr-text-light);
+    font-size: 1.1rem;
+}
+
+.divider {
+    height: 3px;
+    width: 60px;
+    background-color: var(--clr-primary);
+    margin: 1rem auto 0;
+    border-radius: 2px;
+}
+
+.divider-left {
+    height: 3px;
+    width: 60px;
+    background-color: var(--clr-primary);
+    margin: 1rem 0;
+    border-radius: 2px;
+}
+
+/* =========================================
+   BUTTONS
+   ========================================= */
+.btn {
+    display: inline-block;
+    padding: 0.8rem 2rem;
+    border-radius: var(--radius-md);
+    font-weight: 500;
+    font-family: var(--font-body);
+    cursor: pointer;
+    text-align: center;
+    border: none;
+    transition: var(--trans-normal);
+}
+
+.btn-primary {
+    background-color: var(--clr-primary);
+    color: var(--clr-white);
+}
+
+.btn-primary:hover {
+    background-color: var(--clr-primary-dark);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.full-width {
+    width: 100%;
+}
+
+/* =========================================
+   HEADER & NAV
+   ========================================= */
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    padding: 1.5rem 0;
+    transition: background-color var(--trans-normal), padding var(--trans-normal), box-shadow var(--trans-normal);
+}
+
+header.scrolled {
+    background-color: rgba(253, 251, 247, 0.95);
+    padding: 1rem 0;
+    box-shadow: var(--shadow-sm);
+    backdrop-filter: blur(10px);
+}
+
+header.scrolled .logo,
+header.scrolled .nav-links a,
+header.scrolled .mobile-menu-btn {
+    color: var(--clr-text-dark);
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--clr-white);
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: var(--clr-primary);
+    font-style: italic;
+    font-weight: 400;
+}
+
+.nav-links {
+    display: flex;
+    gap: 2rem;
+}
+
+.nav-links a {
+    color: var(--clr-white);
+    font-weight: 500;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    position: relative;
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--clr-primary);
+    transition: var(--trans-normal);
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+.mobile-menu-btn {
+    display: none;
+    font-size: 1.5rem;
+    color: var(--clr-white);
+    cursor: pointer;
+}
+
+/* =========================================
+   HERO
+   ========================================= */
+#hero {
+    height: 100vh;
+    min-height: 500px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: url('../assets/hero_bg.png') center/cover no-repeat;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(62, 39, 35, 0.6), rgba(62, 39, 35, 0.8));
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    padding: 0 20px;
+    animation: fadeIn 1s ease forwards;
+}
+
+#hero h1 {
+    color: var(--clr-white);
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+#hero p {
+    color: var(--clr-white);
+    font-size: 1.4rem;
+    margin-bottom: 2rem;
+    font-weight: 300;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+}
+
+.cta-btn {
+    font-size: 1.1rem;
+    padding: 1rem 2.5rem;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* =========================================
+   MENU
+   ========================================= */
+.menu-categories {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.menu-card {
+    background-color: var(--clr-white);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    box-shadow: var(--shadow-sm);
+    transition: var(--trans-normal);
+    border-top: 4px solid var(--clr-accent);
+}
+
+.menu-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md);
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--clr-bg-light);
+}
+
+.card-header i {
+    font-size: 1.8rem;
+    color: var(--clr-primary);
+}
+
+.card-header h3 {
+    font-size: 1.4rem;
+}
+
+.menu-list li {
+    margin-bottom: 1.2rem;
+}
+
+.menu-list li:last-child {
+    margin-bottom: 0;
+}
+
+.menu-item-info h4 {
+    font-size: 1.1rem;
+    margin-bottom: 0.3rem;
+}
+
+.menu-item-info p {
+    font-size: 0.9rem;
+    color: var(--clr-text-light);
+}
+
+/* =========================================
+   GALLERY
+   ========================================= */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+.gallery-item {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    height: 250px;
+    box-shadow: var(--shadow-sm);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.08);
+}
+
+/* =========================================
+   RESERVA
+   ========================================= */
+.reserva-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+.reserva-info h2 {
+    font-size: 2.2rem;
+    margin-bottom: 1rem;
+}
+
+.reserva-info p {
+    font-size: 1.1rem;
+    color: var(--clr-text-light);
+}
+
+.contact-direct {
+    margin-top: 2rem;
+    font-size: 1.2rem;
+}
+
+.contact-direct a {
+    display: inline-block;
+    margin-top: 0.5rem;
+    font-size: 1.5rem;
+    color: var(--clr-primary);
+    font-weight: 600;
+}
+
+.contact-direct a:hover {
+    color: var(--clr-primary-dark);
+}
+
+.reserva-form-container {
+    background-color: var(--clr-white);
+    padding: 3rem;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+}
+
+.form-group-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: var(--clr-text-dark);
+    font-size: 0.9rem;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid #ddd;
+    border-radius: var(--radius-md);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    transition: var(--trans-fast);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--clr-primary);
+    box-shadow: 0 0 0 3px rgba(199, 144, 58, 0.1);
+}
+
+.form-message {
+    margin-top: 1rem;
+    font-weight: 500;
+    text-align: center;
+    border-radius: var(--radius-md);
+}
+
+.form-message.success {
+    color: #155724;
+    background-color: #d4edda;
+    padding: 1rem;
+    border: 1px solid #c3e6cb;
+}
+
+/* =========================================
+   CONTACTO Y MAPA
+   ========================================= */
+.contacto-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 3rem;
+}
+
+.contacto-details {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.contact-item {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+}
+
+.contact-item i {
+    font-size: 1.5rem;
+    color: var(--clr-primary);
+    margin-top: 0.2rem;
+}
+
+.contact-item h4 {
+    font-size: 1.2rem;
+    margin-bottom: 0.3rem;
+}
+
+.contact-item p {
+    color: var(--clr-text-light);
+}
+
+.social-links h4 {
+    margin-bottom: 1rem;
+}
+
+.social-links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background-color: var(--clr-text-dark);
+    color: var(--clr-white);
+    border-radius: 50%;
+    margin-right: 0.5rem;
+    transition: var(--trans-fast);
+}
+
+.social-links a:hover {
+    background-color: var(--clr-primary);
+    transform: translateY(-3px);
+}
+
+.map-container {
+    height: 400px;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+}
+
+/* =========================================
+   FOOTER
+   ========================================= */
+footer {
+    background-color: var(--clr-text-dark);
+    color: var(--clr-white);
+    padding: 3rem 0;
+    text-align: center;
+}
+
+.footer-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.footer-logo {
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.footer-logo span {
+    color: var(--clr-primary);
+    font-style: italic;
+    font-weight: 400;
+}
+
+footer p {
+    color: #bcaaa4;
+    font-size: 0.9rem;
+}
+
+.footer-legal {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.footer-legal a {
+    color: #bcaaa4;
+    font-size: 0.85rem;
+}
+
+.footer-legal a:hover {
+    color: var(--clr-primary);
+}
+
+/* =========================================
+   RESPONSIVE DESIGN (MEDIA QUERIES)
+   ========================================= */
+@media (max-width: 900px) {
+    .reserva-wrapper,
+    .contacto-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    
+    #hero h1 {
+        font-size: 3rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .form-group-row {
+        grid-template-columns: 1fr;
+    }
+    
+    .nav-links {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: rgba(253, 251, 247, 0.98);
+        flex-direction: column;
+        align-items: center;
+        padding: 2rem 0;
+        gap: 1.5rem;
+        box-shadow: var(--shadow-md);
+        transform: translateY(-150%);
+        opacity: 0;
+        pointer-events: none;
+        transition: var(--trans-normal);
+    }
+    
+    .nav-links.active {
+        transform: translateY(0);
+        opacity: 1;
+        pointer-events: all;
+    }
+    
+    .nav-links a {
+        color: var(--clr-text-dark);
+        font-size: 1.1rem;
+    }
+    
+    .mobile-menu-btn {
+        display: block;
+    }
+    
+    header.scrolled .mobile-menu-btn {
+        color: var(--clr-text-dark);
+    }
+    
+    .reserva-form-container {
+        padding: 2rem 1.5rem;
+    }
+    
+    #hero h1 {
+        font-size: 2.5rem;
+    }
+    
+    #hero p {
+        font-size: 1.1rem;
+    }
+}
